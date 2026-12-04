@@ -5,3 +5,5 @@ output "primary_db_system_id" { value = module.primary.db_system_id }
 output "primary_database_id" { value = module.primary.database_id }
 output "primary_private_ips" { value = module.primary.private_ips }
 output "primary_connection_strings" { value = module.primary.connection_strings }
+output "primary_pdb_connection_strings" { value = module.primary.pdb_connection_strings }
+output "primary_pdb_default_service" { value = module.primary.pdb_default_service }

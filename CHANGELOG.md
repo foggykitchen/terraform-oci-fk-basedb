@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.2.1 — Unreleased
+
+- Discover PDBs by the target database ID using `oci.target`; expose `pdb_connection_strings` and `pdb_default_service` without an OCI CLI lookup.
+- Document both outputs and re-export them in example 01. The default string follows OCI list order and is null when no PDB or connection metadata is returned.
+- Additive data source and outputs only: no managed resource, resource address, input or ForceNew changes. No GitHub Actions or test directories added.
+- No live run required for this metadata-only change; no live deployment or SQL acceptance was performed.
+
 ## v0.2.0 — 2026-11-27
 
 - Add example 04: PRIMARY with an existing Vault/AES-256 key, metadata checks, optional scoped IAM through policy v0.2.0 and cleanup that leaves shared Vault/key/secrets outside managed state. Follows ADB lesson 7; no Vault import or secret-content retrieval. Uses private compute and OCI Bastion Service v0.2.0, two private subnets (client with Bastion endpoint, and database), no public IP/Internet Gateway, and staged Managed SSH sessions after plugin readiness verification.
