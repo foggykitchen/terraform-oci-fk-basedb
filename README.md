@@ -204,12 +204,16 @@ The examples use VM.BaseDB.x86 with 4 ECPUs per DB system. ECPU primary systems 
 | `db_home_id` | DB Home OCID of this primary or standby. |
 | `private_ips` | Private IP addresses of the target DB system nodes; ordering follows the OCI node list. |
 | `connection_strings` | Connection strings reported for the target database; a standby may have restricted access. |
+| `pdb_connection_strings` | Map of target PDB names to provider-reported `connection_strings` lists (`all_connection_strings`, `pdb_default`, `pdb_ip_default`); empty map if no PDBs are returned. |
+| `pdb_default_service` | Provider-reported `pdb_default` string of the first/only target PDB in OCI list order; null if no PDB or connection metadata is returned. |
 | `state` | Target database lifecycle state. |
 | `data_guard_association_id` | Source-side Data Guard association OCID; null for PRIMARY. |
 | `peer_data_guard_association_id` | Target-side Data Guard association OCID; null for PRIMARY. |
 | `data_guard_role` | Observed role of the standby-side peer. Null when this module does not manage an association. |
 | `standby_db_system_id` | Association peer DB system OCID for inventory; null for PRIMARY. |
 | `standby_region_hint` | Caller-supplied standby region, null for PRIMARY or when omitted. |
+
+PDB metadata is read using `oci.target` and this instance's `database_id`, including for a standby. With multiple PDBs, select the intended name from `pdb_connection_strings` rather than relying on list order. `pdb_default_service` passes through OCI's `pdb_default` unchanged. Metadata availability does not prove that a PDB is open or that SQL authentication succeeds.
 
 ## ✅ Validation
 

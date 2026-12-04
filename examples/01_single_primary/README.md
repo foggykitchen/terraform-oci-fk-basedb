@@ -217,7 +217,16 @@ select name, open_mode from v$pdbs;
 
 The primary should report `PRIMARY` and `READ WRITE`.
 
-For application authentication, use SQLcl/SQL*Plus and the reported connection string, supplying the password interactively. Private IP reachability and SQL login are separate checks.
+Read PDB connection metadata directly from the example outputs; no OCI CLI lookup is needed:
+
+```sh
+tofu output -json primary_pdb_connection_strings
+tofu output -raw primary_pdb_default_service
+```
+
+`primary_pdb_connection_strings` maps PDB names to the provider's connection-string lists. `primary_pdb_default_service` returns the unchanged `pdb_default` string of the first/only PDB, or null when no PDB or connection metadata is returned (null root outputs are omitted by OpenTofu). For multiple PDBs, select the intended name from the map.
+
+For application authentication, use SQLcl/SQL*Plus with the returned PDB connection metadata, supplying the password interactively. Private IP reachability and SQL login are separate checks.
 
 ---
 

@@ -28,6 +28,18 @@ output "state" {
   value       = data.oci_database_database.this.state
 }
 
+output "pdb_connection_strings" {
+  description = "Map of target PDB names to their provider-reported connection_strings lists; empty when no PDBs are returned."
+  value = tomap({
+    for pdb in data.oci_database_pluggable_databases.this.pluggable_databases : pdb.pdb_name => pdb.connection_strings
+  })
+}
+
+output "pdb_default_service" {
+  description = "Provider-reported pdb_default string of the first target PDB in OCI list order; null when no PDB or connection metadata is returned."
+  value       = try(data.oci_database_pluggable_databases.this.pluggable_databases[0].connection_strings[0].pdb_default, null)
+}
+
 output "data_guard_association_id" {
   description = "Source-side Data Guard association OCID; null for PRIMARY."
   value       = local.is_primary ? null : oci_database_data_guard_association.this[0].id

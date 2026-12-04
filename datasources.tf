@@ -3,6 +3,10 @@ data "oci_database_database" "this" {
   provider    = oci.target
   database_id = local.database_id
 }
+data "oci_database_pluggable_databases" "this" {
+  provider    = oci.target
+  database_id = local.database_id
+}
 data "oci_database_db_nodes" "this" {
   provider       = oci.target
   compartment_id = var.compartment_id
